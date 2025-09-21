@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg class="background-music-svg" width="100%" height="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;opacity:0.22;">
+  <ellipse cx="700" cy="200" rx="600" ry="180" fill="#4f8ef7"/>
+  <ellipse cx="1100" cy="620" rx="300" ry="80" fill="#bb86fc"/>
+  <ellipse cx="420" cy="650" rx="280" ry="70" fill="#7fe3ff"/>
+  <g opacity="0.4">
+    <path d="M150 500 C350 400, 600 550, 850 400" stroke="#4f8ef7" stroke-width="14" fill="none"/>
+    <circle cx="350" cy="400" r="32" fill="#bb86fc"/>
+    <rect x="800" y="370" width="60" height="60" rx="15" fill="#7fe3ff"/>
+    <rect x="1200" y="720" width="40" height="40" rx="10" fill="#4f8ef7"/>
+  </g>
+  <g>
+    <path d="M1300 350 Q1305 340 1310 350 Q1315 360 1300 370 Q1285 380 1300 350" fill="#bb86fc"/>
+    <rect x="1305" y="340" width="7" height="30" rx="3.5" fill="#4f8ef7"/>
+    <circle cx="1310" cy="370" r="10" fill="#7fe3ff"/>
+  </g>
+</svg>
+  <div class="container">
+    <header>
+      <h1>Music Player</h1>
+      <button id="theme-toggle">🌙</button>
+    </header>
+
+    <section class="upload-section">
+      <input type="file" id="music-upload" accept="audio/*" multiple>
+      <button id="upload-btn">Upload</button>
+    </section>
+
+    <section class="search-section">
+      <input type="text" id="search-bar" placeholder="Search by title, artist, genre...">
+    </section>
+
+    <section class="playlist-section">
+      <div>
+        <input type="text" id="playlist-name" placeholder="New playlist name">
+        <button id="create-playlist-btn">Create Playlist</button>
+      </div>
+      <select id="playlist-select"></select>
+    </section>
+
+    <section class="track-list-section">
+      <ul id="track-list"></ul>
+    </section>
+
+    <section class="player-section">
+      <audio id="audio-player" controls></audio>
+      <div class="controls">
+        <button id="prev-btn">⏮️</button>
+        <button id="play-btn">▶️</button>
+        <button id="pause-btn">⏸️</button>
+        <button id="next-btn">⏭️</button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01">
+      </div>
+      <div id="current-track-info"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
